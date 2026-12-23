@@ -7,9 +7,9 @@ les repères « À COMPLÉTER » et « À CONFIRMER » listent ce qu'il manque.
 - `npm run build` : version finale dans `dist/`
 
 Couleurs : bleu `#3500D4` (texte), vert `#A0D400`, jaune `#FFDF61`, blanc.
-Polices hébergées avec le site : Anybody (titres), Schibsted Grotesk (texte).
+Polices hébergées avec le site : Climate Crisis (titres), Radio Canada Big (texte).
 
-Trois versions à comparer : A (`/`), E (`/zine/`) et F (`/simple/`), avec un bouton en bas de page.
+Le site est une seule page : `src/pages/index.astro`.
 
 Mise en ligne : chaque envoi sur `main` reconstruit le site dans la branche `gh-pages`.
 Réglage à faire une seule fois par la propriétaire du dépôt :

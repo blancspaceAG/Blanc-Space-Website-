@@ -1,19 +1,17 @@
 ---
-// Bouton pour comparer les versions pendant la relecture d'Anna.
-// En ligne : A, E et F. En local : aussi les pistes de réserve B, C et D.
+// Barre de travail, en local seulement : le site (E) et les pistes de réserve.
 import { url } from "../lib/url";
 interface Props { current?: string }
 const { current } = Astro.props;
-const spare = import.meta.env.DEV ? [["B", "", "/da/subtitles/"], ["C", "", "/da/edit/"], ["D", "", "/da/table/"]] : [];
-const all = [["A", "Version", "/"], ...spare, ["E", "Version", "/zine/"], ["F", "Version", "/simple/"]];
+const all = [["E", "Site", "/"], ["A", "", "/da/blank/"], ["B", "", "/da/subtitles/"], ["C", "", "/da/edit/"], ["D", "", "/da/table/"]];
 ---
 <nav class="switch" aria-label="Compare the designs">
-  {all.map(([k, n, h]) => <a class:list={[{ spare: !n }]} href={url(h)} aria-current={k === current ? "page" : undefined}>{n && <span>{n} </span>}<b>{k}</b></a>)}
+  {all.map(([k, n, h]) => <a href={url(h)} aria-current={k === current ? "page" : undefined}>{n && <span>{n} </span>}<b>{k}</b></a>)}
 </nav>
 <style>
   .switch { position: fixed; z-index: 100; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; background: #fff; color: #000; border: 2px solid #000; border-radius: 8px; overflow: hidden; font: 500 16px/1 system-ui, sans-serif; }
   a { display: flex; gap: .4em; align-items: center; padding: 0 16px; height: 44px; color: inherit; text-decoration: none; white-space: nowrap; }
   a:hover { background: #ddd; } a[aria-current] { background: #000; color: #fff; }
-  @media (max-width: 760px) { a { padding: 0 12px; } .spare { display: none; } }
+  @media (max-width: 760px) { a { padding: 0 12px; } }
   @media print { .switch { display: none; } }
 </style>
