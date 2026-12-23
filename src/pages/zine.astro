@@ -1,0 +1,155 @@
+---
+// PISTE E. Un zine imprimé : trois encres (bleu, vert, jaune), photos tramées.
+// Titres en Climate Crisis : l'axe YEAR (1979 à 2050) fait fondre les lettres
+// selon la banquise arctique. Police libre (OFL) du journal Helsingin Sanomat.
+import "@fontsource-variable/climate-crisis/year.css";
+import "@fontsource-variable/radio-canada-big/wght.css";
+import Shell from "../explorations/Shell.astro";
+import { films, investigation as inv, writing, friendshipBook, site } from "../data/content";
+import { still } from "../lib/film";
+const dream = friendshipBook[1];
+---
+<Shell title={`${site.name}, version E`} current="E">
+  <main>
+    <header class="cover" data-cover>
+      <nav aria-label="Main"><a href="#films">Films</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#hello">Contact</a></nav>
+      <div class="stage">
+        <h1 class="name" aria-label={site.name}><span>Anna</span><span>Blanc</span></h1>
+        <!-- Même titre, en vert, visible seulement dans la photo -->
+        <div class="print" aria-hidden="true">
+          <div class="photo"><div class="ht"><img src={still(films[0].youtube)} alt="" /></div></div>
+          <p class="name"><span>Anna</span><span>Blanc</span></p>
+        </div>
+      </div>
+      <div class="under">
+        <p class="intro">{site.intro}</p>
+        <p class="melt">Scroll and the letters melt like Arctic sea ice. This is <b data-year>1979</b>.</p>
+      </div>
+    </header>
+
+    <section id="films" class="films" aria-label="Films">
+      {films.map((f) => (
+        <article class={f.color}>
+          <a class="frame" href={`https://www.youtube.com/watch?v=${f.youtube}`} data-yt={f.youtube} data-title={f.title} aria-label={`Play ${f.title}`}>
+            <div class="ht"><img src={still(f.youtube)} alt="" loading="lazy" /></div>
+            <img class="real" src={still(f.youtube)} alt="" loading="lazy" />
+            <span class="play">Play</span>
+          </a>
+          <div class="txt"><h2>{f.title}</h2><p>{f.line}</p><p>{f.date}</p></div>
+        </article>
+      ))}
+    </section>
+
+    <section id="writing" class="data">
+      <div class="dots" role="img" aria-label={inv.caption}>{Array.from({ length: 100 }, (_, i) => <i class:list={[{ free: i >= inv.seats }]} />)}</div>
+      <div class="txt"><h2>{inv.title}</h2><p>{inv.caption}</p><a class="btn" href={inv.href}>Read the investigation</a></div>
+    </section>
+
+    <section class="texts" aria-label="Articles and essays">
+      {writing.map((g) => (
+        <div>
+          <h2>{g.outlet}</h2><p>{g.note}</p>
+          <ul>{g.items.map((a) => <li><a href={a.href} lang={a.lang}>{a.title}</a></li>)}</ul>
+        </div>
+      ))}
+    </section>
+
+    <section id="about" class="about">
+      <p class="q">{dream.q}</p>
+      <p class="big">{dream.a}</p>
+      <p class="note">{dream.note}</p>
+    </section>
+
+    <footer id="hello">
+      <h2 class="big">Say hello</h2>
+      <ul>{site.email && <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}{site.socials.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
+    </footer>
+  </main>
+</Shell>
+<style>
+  main { --year: 1979; --climate: "Climate Crisis Variable", sans-serif; background: #fff; color: var(--blue); font: 450 1.2rem/1.4 "Radio Canada Big Variable", sans-serif; overflow-x: clip; }
+  h2 { font-weight: 700; font-size: clamp(1.8rem, 3.4vw, 3.4rem); line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
+  section, footer { padding: clamp(3.5rem, 8vw, 8rem) var(--gutter); }
+
+  /* La trame : photo grise + points flous, puis contraste extrême, puis encre bleue */
+  .ht { position: absolute; inset: 0; overflow: hidden; isolation: isolate; mix-blend-mode: multiply; }
+  .ht img { width: 100%; height: 100%; object-fit: cover; }
+  .ht::before { content: ""; position: absolute; inset: -60%; z-index: 1; opacity: .5; background: radial-gradient(circle at center, #000, #fff) 0 0 / var(--dot, 7px) var(--dot, 7px); transform: rotate(24deg); }
+  .ht { filter: grayscale(1) brightness(1.12) contrast(14); }
+  .photo::after, .frame::after { content: ""; position: absolute; inset: 0; background: var(--blue); mix-blend-mode: screen; pointer-events: none; }
+
+  .cover { background: var(--yellow); min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; padding: 0 var(--gutter) 4.5rem; }
+  .cover nav { display: flex; justify-content: flex-end; gap: clamp(1rem, 3vw, 3rem); }
+  .cover nav a { font-weight: 650; text-decoration: none; padding-block: 1.1rem; } .cover nav a:hover { text-decoration: underline; }
+  .stage { position: relative; --t: 3%; --r: 13%; --b: -4%; --l: 40%; --gap: min(17svh, 13vw); }
+  .name { font: 400 var(--size)/.8 var(--climate); font-variation-settings: "YEAR" var(--year); --size: min(21.5vw, 33svh); margin: 0; }
+  .name span { display: block; width: max-content; }
+  .name span:last-child { margin-left: auto; margin-top: var(--gap); }
+  .print { position: absolute; inset: 0; clip-path: inset(var(--t) var(--r) var(--b) var(--l)); }
+  .print .name { position: absolute; inset: 0; color: var(--lime); }
+  .photo { position: absolute; top: var(--t); right: var(--r); bottom: var(--b); left: var(--l); background: #fff; isolation: isolate; }
+  /* Image décalée pour qu'un visage tombe entre les deux mots */
+  .photo .ht { --dot: 5px; }
+  .photo img { transform: scale(1.5) translateY(16.5%); object-position: 94% 50%; }
+  .under { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem 3rem; padding-top: .75rem; }
+  .intro { font-size: clamp(1.2rem, 1.9vw, 1.8rem); line-height: 1.25; font-weight: 600; max-width: 32em; text-wrap: balance; }
+  .melt { font-size: 1rem; max-width: 17rem; } .melt b { font-variant-numeric: tabular-nums; }
+
+  .films { display: grid; gap: clamp(3.5rem, 8vw, 8rem); }
+  .films article { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.25rem var(--gutter); align-items: end; }
+  .frame { position: relative; grid-column: 1 / 9; aspect-ratio: 16 / 9; isolation: isolate; overflow: hidden; background: #fff; }
+  .films .txt { grid-column: 9 / -1; display: grid; gap: .8rem; }
+  .films article:nth-child(2) .frame { grid-column: 6 / -1; order: 2; } .films article:nth-child(2) .txt { grid-column: 1 / 6; }
+  .real { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; }
+  .frame:hover .real, .frame:focus-visible .real { opacity: 1; }
+  .play { position: absolute; z-index: 3; left: 1rem; bottom: 1rem; background: var(--ink2, var(--yellow)); color: var(--blue); font-weight: 700; font-size: 1.35rem; line-height: 1; padding: .75em 1.3em .8em; border-radius: 99px; }
+  .lime { --ink2: var(--lime); }
+  .frame :global(iframe) { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; border: 0; }
+
+  .data { background: var(--lime); display: grid; grid-template-columns: 7fr 5fr; gap: 3rem clamp(2rem, 6vw, 7rem); align-items: center; }
+  .data .txt { display: grid; gap: 1.25rem; justify-items: start; } .data p { max-width: 28ch; font-size: 1.35rem; }
+  .dots { display: grid; grid-template-columns: repeat(10, 1fr); }
+  .dots i { aspect-ratio: 1.35; display: grid; place-items: center; }
+  .dots i::before { content: ""; height: 88%; aspect-ratio: 1; border-radius: 50%; background: var(--blue); } .dots .free::before { height: 22%; }
+  .btn { background: var(--blue); color: #fff; font-weight: 700; text-decoration: none; padding: .7em 1.3em .75em; border-radius: 99px; } .btn:hover { background: #fff; color: var(--blue); }
+
+  .texts { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 6vw, 7rem); }
+  .texts ul { margin-top: 1.5rem; } .texts li a { display: block; font-weight: 600; line-height: 1.25; padding-block: .6rem; text-decoration: none; max-width: 34em; } .texts li a:hover { text-decoration: underline; }
+
+  .big { font: 400 clamp(3rem, 12.5vw, 13rem)/.86 var(--climate); font-variation-settings: "YEAR" 1979; letter-spacing: 0; }
+  .about { background: var(--yellow); } .q { font-weight: 650; font-size: clamp(1.4rem, 2.6vw, 2.5rem); line-height: 1.15; margin-bottom: .6em; } .note { margin-top: 2rem; max-width: 46ch; }
+  footer { background: var(--blue); color: #fff; padding-bottom: 8rem; } footer .big { color: var(--lime); font-size: clamp(2.6rem, 10.5vw, 11rem); }
+  footer ul { display: flex; flex-wrap: wrap; gap: .25rem 2.5rem; margin-top: 2.5rem; } footer a { display: block; font-weight: 650; font-size: 1.35rem; padding-block: .5rem; } footer a:hover { color: var(--yellow); }
+
+  @media (max-width: 760px) {
+    .cover nav { justify-content: space-between; }
+    .cover { justify-content: flex-start; gap: 1.75rem; }
+    .stage { --t: 10%; --r: 0%; --b: 7%; --l: 10%; --gap: 62vw; }
+    .name { --size: 21.8vw; } .photo img { transform: none; object-position: 62% 50%; }
+    .under { flex-direction: column; align-items: flex-start; }
+    .ht { --dot: 5px; }
+    .frame, .films .txt, .films article:nth-child(2) .frame, .films article:nth-child(2) .txt { grid-column: 1 / -1; order: 0; }
+    .frame { margin-inline: calc(var(--gutter) * -1); }
+    .data, .texts { grid-template-columns: 1fr; }
+  }
+</style>
+<script>
+  import { inlinePlayers } from "../lib/player";
+  const main = document.querySelector<HTMLElement>("main")!;
+  const cover = document.querySelector<HTMLElement>("[data-cover]")!;
+  const out = document.querySelector("[data-year]")!;
+  // Les lettres fondent avec le défilement ; elles restent entières si l'on préfère moins d'animation.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelector(".melt")?.remove();
+  else {
+    let last = 1979;
+    const melt = () => {
+      const p = Math.min(1, Math.max(0, scrollY / (cover.offsetHeight * .6)));
+      const y = Math.round(1979 + p * 71);
+      if (y === last) return;
+      last = y; main.style.setProperty("--year", String(y)); out.textContent = String(y);
+    };
+    addEventListener("scroll", () => requestAnimationFrame(melt), { passive: true });
+    melt();
+  }
+  inlinePlayers();
+</script>

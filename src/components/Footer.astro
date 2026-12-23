@@ -1,0 +1,19 @@
+---
+import { site } from "../data/content";
+---
+<footer id="contact" class="on-blue wrap">
+  <h2 class="display wide xl">Say hello</h2>
+  <div class="row">
+    {site.email && <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>}
+    <ul>
+      {site.socials.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+    </ul>
+  </div>
+</footer>
+<style>
+  footer { padding-block: clamp(3.5rem, 8vw, 8rem) 2rem; }
+  .row { margin-top: clamp(3rem, 8vw, 8rem); display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; justify-content: space-between; }
+  ul { display: flex; flex-wrap: wrap; gap: .25rem clamp(1.5rem, 4vw, 4rem); }
+  a { font-weight: 600; font-size: 1.25rem; display: inline-block; padding-block: .5rem; }
+  a:hover { color: var(--yellow); }
+</style>

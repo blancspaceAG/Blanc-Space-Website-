@@ -1,0 +1,42 @@
+:root {
+  --blue: #3500d4;
+  --lime: #a0d400;
+  --yellow: #ffdf61;
+  --white: #fff;
+  --ink: var(--blue);
+  --paper: var(--white);
+  --gutter: clamp(1rem, 2.2vw, 2.25rem);
+  --display: "Anybody Variable", sans-serif;
+  --text: "Schibsted Grotesk Variable", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 450 1.125rem/1.5 var(--text); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, iframe { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: .08em; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+::selection { background: var(--yellow); color: var(--blue); }
+
+.display { font-family: var(--display); font-weight: 800; line-height: .95; letter-spacing: .004em; text-wrap: balance; }
+.wide { font-stretch: 125%; }
+.tight { font-stretch: 60%; }
+.xl { font-size: clamp(2.75rem, 8.4vw, 8.5rem); }
+.lg { font-size: clamp(2.1rem, 5vw, 5rem); }
+.wrap { padding-inline: var(--gutter); }
+
+/* Un champ de couleur redéfinit l'encre et le papier de tout ce qu'il contient */
+.on-yellow { --paper: var(--yellow); }
+.on-lime { --paper: var(--lime); }
+.on-blue { --paper: var(--blue); --ink: var(--white); }
+.on-yellow, .on-lime, .on-blue { background: var(--paper); color: var(--ink); }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--yellow); padding: .75rem 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,53 @@
+---
+import "@fontsource-variable/anybody/wdth.css";
+import "@fontsource-variable/schibsted-grotesk/wght.css";
+import "../styles/global.css";
+import Switch from "../explorations/Switch.astro";
+import Footer from "../components/Footer.astro";
+import { site, nav } from "../data/content";
+import { url } from "../lib/url";
+
+interface Props { title?: string; description?: string; field?: "yellow" | "lime" | "blue"; image?: string }
+const { title, description = site.intro, field, image } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}, ${site.role.toLowerCase()}`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" /> {/* À retirer quand Anna valide le site */}
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {image && <meta property="og:image" content={image} />}
+  </head>
+  <body class={field ? `on-${field}` : undefined}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top wrap">
+      <a class="top__name" href={url("/")}>{site.name}</a>
+      <nav aria-label="Main">
+        {nav.map((n) => (
+          <a href={url(n.href)} aria-current={path.startsWith(url(n.href)) ? "page" : undefined}>{n.label}</a>
+        ))}
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <Footer />
+    <Switch current="A" />
+  </body>
+</html>
+<style>
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 4.25rem; font-weight: 600; font-size: 1rem; }
+  .top a { text-decoration: none; padding-block: .75rem; }
+  .top nav { display: flex; gap: clamp(1rem, 4vw, 4.5rem); }
+  .top a:hover, .top a[aria-current] { text-decoration: underline; }
+  @media (max-width: 480px) { .top { font-size: .9375rem; } .top nav { gap: .9rem; } }
+</style>

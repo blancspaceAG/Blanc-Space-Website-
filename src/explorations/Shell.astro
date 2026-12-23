@@ -1,0 +1,24 @@
+---
+// PISTES DE DA : réserve d'idées à garder pour les futures pages du site.
+// Pages de travail : ne pas les publier telles quelles.
+import "@fontsource-variable/schibsted-grotesk/wght.css";
+import "../styles/global.css";
+import Switch from "./Switch.astro";
+import { url } from "../lib/url";
+interface Props { title: string; current: string }
+const { title, current } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
+  </head>
+  <body>
+    <slot />
+    <Switch current={current} />
+  </body>
+</html>

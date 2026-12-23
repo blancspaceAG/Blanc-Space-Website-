@@ -1,0 +1,35 @@
+---
+import { investigation as inv } from "../data/content";
+// full : ajoute le texte et la date (page Writing). Sur l'accueil, titre + chiffre suffisent.
+interface Props { level?: "h2" | "h3"; full?: boolean }
+const { level: H = "h2", full = false } = Astro.props;
+---
+<article class:list={["inv wrap", { short: !full }]}>
+  <div class="txt">
+    <H class="display lg">{inv.title}</H>
+    {full && <p>{inv.text}</p>}
+    <a href={inv.href}>Read the investigation</a>
+    {full && <p class="date">Data investigation, {inv.date}</p>}
+  </div>
+  <figure>
+    <div class="seats" role="img" aria-label={inv.caption}>
+      {Array.from({ length: 100 }, (_, i) => <span class:list={[{ free: i >= inv.seats }]} />)}
+    </div>
+    <figcaption>{inv.caption}</figcaption>
+  </figure>
+</article>
+<style>
+  .inv { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 7vw, 8rem); align-items: start; }
+  .txt { display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+  .short { align-items: end; }
+  .display { font-stretch: 66%; }
+  .txt p { max-width: 46ch; }
+  a { font-weight: 650; font-size: 1.25rem; padding-block: .4rem; }
+  a:hover { text-decoration-thickness: .16em; }
+  figure { width: 100%; max-width: 30rem; justify-self: end; }
+  .seats { display: grid; grid-template-columns: repeat(10, 1fr); gap: clamp(4px, .45vw, 7px); }
+  .seats span { aspect-ratio: 1; background: var(--blue); }
+  .seats .free { background: none; border: 2px solid var(--blue); }
+  figcaption { margin-top: 1rem; font-weight: 600; }
+  @media (max-width: 760px) { .inv { grid-template-columns: 1fr; } figure { justify-self: start; } }
+</style>

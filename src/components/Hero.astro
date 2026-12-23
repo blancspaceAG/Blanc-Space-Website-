@@ -1,0 +1,82 @@
+---
+// Signature du site : « Anna [vide] Blanc ». Le vide s'ouvre au chargement et
+// comprime les lettres ; choisir un film change l'image et la largeur du vide.
+import { films, site } from "../data/content";
+import { still } from "../lib/film";
+import { url } from "../lib/url";
+---
+<section class="hero wrap" data-hero data-film="0">
+  <h1 class="name" aria-label={site.name}>
+    <span class="word">Anna</span>
+    <a class="blank" href={url(`/films/${films[0].slug}/`)} aria-hidden="true" tabindex="-1" data-blank>
+      {films.map((f, i) => (
+        <img class:list={[{ on: i === 0 }]} src={still(f.youtube)} alt="" width="1280" height="720" />
+      ))}
+    </a>
+    <span class="word">Blanc</span>
+  </h1>
+  <div class="below">
+    <p>{site.intro}</p>
+    <div class="pick">
+    <h2>Watch my films</h2>
+    <ul>
+      {films.map((f, i) => (
+        <li><a href={url(`/films/${f.slug}/`)} data-i={i} class:list={[{ on: i === 0 }]}>{f.title}</a></li>
+      ))}
+    </ul>
+    </div>
+  </div>
+</section>
+<style>
+  .hero { min-height: calc(100svh - 4.25rem); display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; padding-block: 1rem 2rem; overflow-x: clip; }
+  .name { flex: 1; display: flex; align-items: stretch; gap: 1.2vw; margin: 0; font: 800 20vw/.74 var(--display); letter-spacing: 0; min-height: 40vh; }
+  .word { align-self: flex-end; font-stretch: 50%; transition: font-stretch .7s cubic-bezier(.7, 0, .15, 1); margin-bottom: -.11em; }
+  .word:first-child { align-self: flex-start; padding-top: .04em; margin-bottom: 0; }
+  .blank { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; background: var(--lime); }
+  .blank img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
+  .blank img.on { opacity: 1; }
+  .blank img:nth-child(2) { object-position: 68% 50%; }
+  [data-film="1"] .word:first-child { font-stretch: 74%; }
+  [data-film="2"] .word:last-child { font-stretch: 70%; }
+  .below { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem 4rem; }
+  .below p { max-width: 34ch; font-size: clamp(1.125rem, 1.5vw, 1.4rem); line-height: 1.35; }
+  .pick { text-align: right; }
+  .pick h2 { font: 450 1rem/1.4 var(--text); margin-bottom: .25rem; }
+  .below a { display: inline-block; padding-block: .3rem; font-weight: 600; font-size: clamp(1.125rem, 1.5vw, 1.4rem); text-decoration-color: transparent; }
+  .below a.on { text-decoration-color: currentColor; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .word { animation: squeeze 1.1s .25s cubic-bezier(.7, 0, .15, 1) backwards; }
+    @keyframes squeeze { from { font-stretch: var(--from, 74%); } }
+  }
+  @media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
+    .name { flex-direction: column; font-size: 41vw; gap: 3vw; --from: 50%; }
+    .word, .word:first-child { align-self: flex-start; font-stretch: 72%; margin-bottom: 0; }
+    .word:last-child { font-stretch: 66%; padding-top: .07em; }
+    [data-film="1"] .word:first-child { font-stretch: 72%; }
+    [data-film="2"] .word:last-child { font-stretch: 66%; }
+    .blank { flex: 1 0 44vw; }
+    .below { flex-direction: column; align-items: flex-start; }
+    .pick { text-align: left; }
+    .below a { padding-block: .55rem; }
+  }
+</style>
+<script>
+  const hero = document.querySelector<HTMLElement>("[data-hero]");
+  if (hero) {
+    const imgs = hero.querySelectorAll(".blank img");
+    const links = hero.querySelectorAll<HTMLAnchorElement>("[data-i]");
+    const blank = hero.querySelector<HTMLAnchorElement>("[data-blank]");
+    const show = (i: number) => {
+      hero.dataset.film = String(i);
+      if (blank) blank.href = links[i].href;
+      imgs.forEach((el, n) => el.classList.toggle("on", n === i));
+      links.forEach((el, n) => el.classList.toggle("on", n === i));
+    };
+    links.forEach((a) => {
+      const i = Number(a.dataset.i);
+      a.addEventListener("pointerenter", () => show(i));
+      a.addEventListener("focus", () => show(i));
+    });
+  }
+</script>
