@@ -1,0 +1,57 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { films, type Film } from "../../data/content";
+import { still } from "../../lib/film";
+import { url } from "../../lib/url";
+export function getStaticPaths() {
+  return films.map((film, i) => ({ params: { slug: film.slug }, props: { film, next: films[(i + 1) % films.length] } }));
+}
+const { film, next } = Astro.props as { film: Film; next: Film };
+---
+<Layout title={film.title} description={film.line} field={film.color} image={still(film.youtube)}>
+  <article class="wrap">
+    <h1 class="display xl">{film.title}</h1>
+    <div class="player" data-yt={film.youtube} data-title={film.title}>
+      <img src={still(film.youtube)} alt="" width="1280" height="720" />
+      <a href={`https://www.youtube.com/watch?v=${film.youtube}`}>Play film</a>
+    </div>
+    <div class="info">
+      <p class="lead">{film.line}</p>
+      <div>{film.text.map((t) => <p>{t}</p>)}<p>{film.date}</p></div>
+    </div>
+    <p class="next">Next film<br /><a class="display lg" href={url(`/films/${next.slug}/`)}>{next.title}</a></p>
+  </article>
+</Layout>
+<style>
+  article { padding-block: clamp(1rem, 2vw, 2rem) clamp(4rem, 8vw, 8rem); }
+  h1 { font-stretch: 66%; }
+  /* Le lecteur et son bouton tiennent toujours dans l'écran */
+  .player { position: relative; margin-top: clamp(1.25rem, 2vw, 2rem); max-width: max(20rem, calc((100svh - 15rem) * 16 / 9)); aspect-ratio: 16 / 9; background: var(--blue); }
+  .player img, .player :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+  .player a { position: absolute; left: 0; bottom: 0; background: var(--paper); color: var(--ink); font: 850 clamp(1.4rem, 3vw, 2.75rem)/1 var(--display); font-stretch: 80%; padding: .55em .7em .5em 0; text-decoration: none; transition: font-stretch .35s; }
+  .player a:hover, .player a:focus-visible { font-stretch: 115%; }
+  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem var(--gutter); margin-top: clamp(2rem, 4vw, 4rem); }
+  .lead { font-size: clamp(1.5rem, 2.6vw, 2.5rem); line-height: 1.15; font-weight: 650; max-width: 22ch; text-wrap: balance; }
+  .info div { display: grid; gap: 1rem; max-width: 56ch; }
+  .next { margin-top: clamp(4rem, 9vw, 9rem); }
+  .next a { display: inline-block; font-stretch: 62%; text-decoration: none; margin-top: .75rem; }
+  .next a:hover { text-decoration: underline; }
+  @media (max-width: 760px) { .info { grid-template-columns: 1fr; } .player { margin-inline: calc(var(--gutter) * -1); max-width: none; } .player a { padding-left: var(--gutter); } }
+</style>
+<script>
+  // La vidéo YouTube n'est chargée qu'après le clic. Sans JS, le lien ouvre YouTube.
+  document.querySelectorAll<HTMLElement>("[data-yt]").forEach((box) => {
+    box.querySelector("a")?.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;
+      f.title = box.dataset.title ?? "Film";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      f.allowFullscreen = true;
+      box.replaceChildren(f);
+      f.focus();
+    });
+  });
+</script>

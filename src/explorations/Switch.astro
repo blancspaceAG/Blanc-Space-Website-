@@ -1,9 +1,11 @@
 ---
-// Barre de travail, en local seulement : le site (E) et les pistes de réserve.
+// Bouton pour qu'Anna compare les deux versions, A et E.
+// En local, il donne aussi accès aux pistes de réserve B, C et D.
 import { url } from "../lib/url";
 interface Props { current?: string }
 const { current } = Astro.props;
-const all = [["E", "Site", "/"], ["A", "", "/da/blank/"], ["B", "", "/da/subtitles/"], ["C", "", "/da/edit/"], ["D", "", "/da/table/"]];
+const spare = import.meta.env.DEV ? [["B", "", "/da/subtitles/"], ["C", "", "/da/edit/"], ["D", "", "/da/table/"]] : [];
+const all = [["A", "Version", "/a/"], ["E", "Version", "/"], ...spare];
 ---
 <nav class="switch" aria-label="Compare the designs">
   {all.map(([k, n, h]) => <a href={url(h)} aria-current={k === current ? "page" : undefined}>{n && <span>{n} </span>}<b>{k}</b></a>)}

@@ -1,4 +1,5 @@
 ---
+// Version A : /a/, /films/, /writing/, /about/. La version E est la page d'accueil.
 import "@fontsource-variable/anybody/wdth.css";
 import "@fontsource-variable/schibsted-grotesk/wght.css";
 import "../styles/global.css";
@@ -31,7 +32,7 @@ const path = Astro.url.pathname;
   <body class={field ? `on-${field}` : undefined}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top wrap">
-      <a class="top__name" href={url("/")}>{site.name}</a>
+      <a class="top__name" href={url("/a/")}>{site.name}</a>
       <nav aria-label="Main">
         {nav.map((n) => (
           <a href={url(n.href)} aria-current={path.startsWith(url(n.href)) ? "page" : undefined}>{n.label}</a>

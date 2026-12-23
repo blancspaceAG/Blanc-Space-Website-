@@ -1,0 +1,27 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Hero from "../../components/Hero.astro";
+import Investigation from "../../components/Investigation.astro";
+import { url } from "../../lib/url";
+import { friendshipBook } from "../../data/content";
+const dream = friendshipBook[1];
+---
+<Layout>
+  <Hero />
+  <section class="block on-lime" aria-label="Writing">
+    <Investigation />
+    <p class="wrap more"><a href={url("/writing/")}>All articles and essays</a></p>
+  </section>
+  <section class="about on-yellow wrap">
+    <h2 class="display lg tight">{dream.q} <span class="line">{dream.a}</span></h2>
+    <div><a href={url("/about/")}>More about me</a></div>
+  </section>
+</Layout>
+<style>
+  .block { padding-block: clamp(4rem, 9vw, 9rem); }
+  .more { margin-top: 1.5rem; }
+  a { font-weight: 650; font-size: 1.25rem; display: inline-block; padding-block: .4rem; }
+  .about { padding-block: clamp(4rem, 9vw, 9rem); }
+  .line { display: inline-block; border-bottom: .06em solid; padding-bottom: .04em; padding-right: .6em; }
+  .about div { margin-top: 2rem; }
+</style>

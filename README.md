@@ -9,7 +9,7 @@ les repères « À COMPLÉTER » et « À CONFIRMER » listent ce qu'il manque.
 Couleurs : bleu `#3500D4` (texte), vert `#A0D400`, jaune `#FFDF61`, blanc.
 Polices hébergées avec le site : Climate Crisis (titres), Radio Canada Big (texte).
 
-Le site est une seule page : `src/pages/index.astro`.
+Deux versions à comparer, avec un bouton en bas de page : E (`/`) et A (`/a/`).
 
 Mise en ligne : chaque envoi sur `main` reconstruit le site dans la branche `gh-pages`.
 Réglage à faire une seule fois par la propriétaire du dépôt :
